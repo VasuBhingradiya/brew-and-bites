@@ -1,0 +1,1 @@
+{"description":"BREW & BITES - Cafe QR table ordering + customer retention system (mobile-first)","engines":{"node":">=18"},"license":"UNLICENSED","main":"server.js","name":"brew-and-bites","private":true,"scripts":{"dev":"node server.js","start":"node server.js"},"version":"1.0.0"}
