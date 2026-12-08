@@ -69,3 +69,11 @@ Demo brand: BREW & BITES • Tagline: Good Coffee. Great Food. Better Moments.
 - Admin login: default username `admin`, password `admin123`. Change it first in Admin > Change Admin Password (min 6 characters). All admin pages and admin API routes now need the login token.
 - New look (v2): dark coffee hero with gold accents, serif headings, food thumbnails on the menu, "Why order from your table?" and "Visit Us" sections. QR ordering flow is unchanged.
 - Fix: server now creates the `data/` folder on first run, so a fresh deploy works.
+
+## v4 changes (Dec 8, 2026) — "less AI-generated" redesign
+- Real photos everywhere (bundled in public/images/, free Unsplash photos, no hotlinking): hero cafe photo, story photo, and a real photo for every menu category + featured item. Emoji food icons removed from the customer side.
+- Typography: Fraunces (display serif) + Inter (body) from Google Fonts, with Georgia/system fallbacks.
+- Copy rewritten in a human voice: "Slow coffee, fast ordering." No generic slogans, no emoji in customer UI.
+- Sticky bottom cart bar on mobile ("2 items • ₹240 — View order"), like real food apps.
+- Veg mark is now a proper green-square symbol (CSS), not an empty span.
+- Admin login + footer Staff Login link unchanged from v3.1. Server unchanged.
