@@ -2,7 +2,7 @@
 let SETTINGS = {}, MENU = [], cart = {}, activeCat = 'All';
 let ADMIN_TOKEN = sessionStorage.getItem('bb_admin_token') || '';
 const PHOTO = {Coffee:'latte.jpg',Tea:'tea.jpg',Pizza:'pizza.jpg',Burgers:'burger.jpg',Sandwiches:'sandwich.jpg',Pasta:'pasta.jpg',Fries:'fries.jpg',Desserts:'dessert.jpg',Beverages:'colddrink.jpg'};
-const ITEM_PHOTO = {'Classic Cappuccino':'latte.jpg','Cafe Latte':'coffee.jpg','Classic Cold Coffee':'colddrink.jpg','Hazelnut Frappe':'shake.jpg','Margherita Pizza':'pizza.jpg','Paneer Makhani Pizza':'pizza.jpg','Aloo Tikki Burger':'burger.jpg','Paneer Tikka Sandwich':'sandwich.jpg','Chocolate Shake':'shake.jpg','Virgin Mojito':'colddrink.jpg'};
+const ITEM_PHOTO = {'Classic Cappuccino':'latte.jpg','Cafe Latte':'coffee.jpg','Classic Cold Coffee':'colddrink.jpg','Hazelnut Frappe':'frappe.jpg','Masala Tea':'masala-tea.jpg','Green Tea':'green-tea.jpg','Margherita Pizza':'pizza.jpg','Paneer Makhani Pizza':'pizza-paneer.jpg','Farm House Pizza':'pizza-farm.jpg','Veg Burger':'burger.jpg','Aloo Tikki Burger':'burger-aloo.jpg','Paneer Tikka Sandwich':'sandwich.jpg','Peri Peri Paneer Sandwich':'sandwich-peri.jpg','White Sauce Pasta':'pasta-white.jpg','Cheese Alfredo Pasta':'pasta-alfredo.jpg','Classic French Fries':'fries.jpg','Cheese Loaded Fries':'fries-cheese.jpg','Chocolate Shake':'shake-choc.jpg','Kitkat Shake':'shake-kitkat.jpg','Oreo Shake':'shake.jpg','Virgin Mojito':'mojito.jpg','Cold Drink':'cola.jpg'};
 const photoOf = m => '/images/' + (ITEM_PHOTO[m.name] || PHOTO[m.category] || 'coffee.jpg');
 const $ = s => document.querySelector(s);
 const money = n => '₹' + Number(n).toLocaleString('en-IN');
@@ -176,7 +176,7 @@ async function loadAdmin() {
     `<div class="ordercard"><b>Table ${o.table}</b> • ${o.name} (${o.mobile}) • <b>${money(o.total)}</b><br>
      ${o.items.map(i => `${i.name} (${i.variant}) × ${i.qty}`).join(', ')}<br>
      ${o.instructions ? 'Note: ' + o.instructions + '<br>' : ''}<span class="muted">${new Date(o.createdAt).toLocaleString('en-IN')} • Guests: ${o.guests}</span><br>
-     Status: <select onchange="setStatus('${o.id}', this.value)">${STATUSES.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>`).join('') || '<p class="muted">No orders yet.</p>';
+     Status: <span class="pill st-${o.status}">${o.status}</span> <select onchange="setStatus('${o.id}', this.value)">${STATUSES.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>`).join('') || '<p class="muted">No orders yet.</p>';
   $('#customerList').innerHTML = d.customers.map(c =>
     `<div class="custcard"><b>${c.name}</b> (${c.mobile}) • Visits: ${c.visits} • Spent: ${money(c.totalSpent)} • Stamps: ${'☕'.repeat(Math.min(c.stamps, 5))} ${c.rewardReady ? '🎉 Reward ready!' : ''}<br><span class="muted">Last visit: ${c.lastVisit ? new Date(c.lastVisit).toLocaleDateString('en-IN') : '—'}</span></div>`).join('') || '<p class="muted">No customers yet.</p>';
   $('#comeBackList').innerHTML = d.comeBack.map(c => {
@@ -185,7 +185,10 @@ async function loadAdmin() {
       <a class="btn small primary" target="_blank" href="https://wa.me/${c.mobile.length === 10 ? '91' + c.mobile : c.mobile}?text=${text}">WhatsApp Offer</a></div>`;
   }).join('') || '<p class="muted">Nobody is away 21+ days yet. This list fills up automatically.</p>';
   $('#adminMenu').innerHTML = d.menu.map(m =>
-    `<div class="ordercard"><b>${m.name}</b> (${m.category}) — ${m.variants.map(v => v.label + ' ' + money(v.price)).join(', ')}
+    `<div class="admin-item"><img class="admin-thumb" src="${photoOf(m)}" alt="">
+     <div class="grow"><b>${m.name}</b><span class="muted"> (${m.category}) — ${m.variants.map(v => v.label + ' ' + money(v.price)).join(', ')}</span></div>
+     <label class="price-edit">&#8377; <input type="number" id="price-${m.id}" value="${m.variants[0].price}"></label>
+     <button class="btn small primary" onclick="savePrice('${m.id}')">Save</button>
      <button class="btn small ghost" onclick="toggleAvail('${m.id}', ${!m.available})">${m.available ? 'Hide' : 'Show'}</button>
      <button class="btn small danger" onclick="deleteItem('${m.id}')">Delete</button></div>`).join('');
   $('#setName').value = d.settings.cafeName; $('#setPhone').value = d.settings.phone;
@@ -194,6 +197,18 @@ async function loadAdmin() {
     `<div class="qrrow"><span><b>Table ${t}</b> — ${location.origin}/?table=${t}</span>
      <img alt="QR Table ${t}" width="72" height="72" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(location.origin + '/?table=' + t)}"></div>`).join('');
 }
+window.savePrice = async id => {
+  const m = window._admin.menu.find(x => x.id === id);
+  const p = Number(document.getElementById('price-' + id).value);
+  if (!p || p <= 0) return alert('Enter a valid price');
+  const variants = m.variants.map((v, i) => i === 0 ? { ...v, price: p } : v);
+  await api(`/api/menu/${id}`, { method: 'PATCH', body: JSON.stringify({ variants }) });
+  loadAdmin();
+};
+document.querySelectorAll('.tabbtn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabbtn').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.adminpanel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + b.dataset.tab));
+}));
 window.setStatus = async (id, status) => { await api(`/api/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }); loadAdmin(); };
 window.waiterDone = async id => { await api('/api/waiter/done', { method: 'POST', body: JSON.stringify({ id }) }); loadAdmin(); };
 window.toggleAvail = async (id, available) => { await api(`/api/menu/${id}`, { method: 'PATCH', body: JSON.stringify({ available }) }); boot(); loadAdmin(); };

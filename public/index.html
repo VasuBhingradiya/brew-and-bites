@@ -37,9 +37,9 @@
   </section>
   <section class="section"><h2>Most Loved</h2><div id="featuredRow" class="cards-row"></div></section>
   <section class="section"><h2>Why order from your table?</h2><div class="why">
-    <div><span class="num">01</span><b>Scan &amp; order</b><span class="muted">QR scan karo, menu kholo — order 30 second me.</span></div>
-    <div><span class="num">02</span><b>No login, no app</b><span class="muted">Sirf naam aur mobile. Koi OTP, koi download nahi.</span></div>
-    <div><span class="num">03</span><b>Stamp card</b><span class="muted">Har order par 1 stamp — 5th coffee humari taraf se.</span></div>
+    <div><span class="num">01</span><b>Scan &amp; order</b><span class="muted">Scan the QR, open the menu — order in 30 seconds.</span></div>
+    <div><span class="num">02</span><b>No login, no app</b><span class="muted">Just your name and mobile. No OTP, no download.</span></div>
+    <div><span class="num">03</span><b>Stamp card</b><span class="muted">1 stamp on every order — your 5th coffee is on us.</span></div>
   </div></section>
   <section class="section visit"><h2>Visit Us</h2>
     <p><span id="visitAddr"></span><br><span id="visitPhone"></span><br><span id="visitHours"></span></p>
@@ -99,36 +99,56 @@
     <p id="loginMsg" class="msg"></p>
   </section>
   <section class="section hidden" id="adminDash">
-    <h2>Admin Dashboard <button class="btn small ghost" id="logoutBtn">Logout</button></h2>
-    <div class="stat-grid" id="statGrid"></div>
-    <h3>🛎️ Waiter Calls</h3><div id="waiterList"></div>
-    <h3>🔴 Live Orders</h3><div id="adminOrders"></div>
-    <h3>👥 Customers</h3><div id="customerList"></div>
-    <h3>💬 Come Back List (21+ days away)</h3><div id="comeBackList"></div>
-    <h3>🍽️ Menu Management</h3>
-    <div class="addform">
-      <input id="newName" placeholder="Item name"><input id="newCat" placeholder="Category" value="Coffee">
-      <input id="newPrice" type="number" placeholder="Price ₹"><input id="newDesc" placeholder="Description">
-      <label><input type="checkbox" id="newVeg"> Veg</label>
-      <button class="btn primary" id="addItemBtn">Add Item</button>
+    <div class="admin-head">
+      <h2>Admin Dashboard</h2>
+      <button class="btn small ghost" id="logoutBtn">Logout</button>
     </div>
-    <div id="adminMenu"></div>
-    <h3>⚙️ Cafe Settings</h3>
-    <div class="addform">
-      <input id="setName" placeholder="Cafe name"><input id="setPhone" placeholder="Phone">
-      <input id="setWhats" placeholder="WhatsApp (91…)"><input id="setHours" placeholder="Opening hours">
-      <button class="btn primary" id="saveSettingsBtn">Save Settings</button>
+    <div class="admintabs">
+      <button class="tabbtn active" data-tab="orders">Live Orders</button>
+      <button class="tabbtn" data-tab="customers">Customers</button>
+      <button class="tabbtn" data-tab="menu">Menu</button>
+      <button class="tabbtn" data-tab="settings">Settings</button>
     </div>
-    <h3>🔑 Change Admin Password</h3>
-    <div class="addform">
-      <input id="curPass" type="password" placeholder="Current password">
-      <input id="newPass" type="password" placeholder="New password (min 6 characters)">
-      <button class="btn primary" id="changePassBtn">Change Password</button>
+    <div class="adminpanel" id="tab-orders">
+      <div class="stat-grid" id="statGrid"></div>
+      <h3>Waiter Calls</h3><div id="waiterList"></div>
+      <h3>Live Orders</h3><div id="adminOrders"></div>
     </div>
-    <p id="passMsg" class="msg"></p>
-    <div style="display:none">
+    <div class="adminpanel hidden" id="tab-customers">
+      <h3>Customers</h3><div id="customerList"></div>
+      <h3>Come Back List <span class="muted small">(away 21+ days)</span></h3><div id="comeBackList"></div>
     </div>
-    <h3>🔳 Table QR Links</h3><div id="qrList"></div>
+    <div class="adminpanel hidden" id="tab-menu">
+      <h3>Add New Item</h3>
+      <div class="formcard">
+        <div class="field"><label>Item name</label><input id="newName" placeholder="e.g. Cheese Garlic Bread"></div>
+        <div class="field"><label>Category</label><input id="newCat" placeholder="Coffee" value="Coffee"></div>
+        <div class="field"><label>Price (&#8377;)</label><input id="newPrice" type="number" placeholder="120"></div>
+        <div class="field"><label>Description</label><input id="newDesc" placeholder="Short description"></div>
+        <label class="check"><input type="checkbox" id="newVeg"> Veg item</label>
+        <button class="btn primary" id="addItemBtn">Add Item</button>
+      </div>
+      <h3>Menu Items</h3>
+      <div id="adminMenu"></div>
+    </div>
+    <div class="adminpanel hidden" id="tab-settings">
+      <h3>Cafe Settings</h3>
+      <div class="formcard">
+        <div class="field"><label>Cafe name</label><input id="setName" placeholder="Cafe name"></div>
+        <div class="field"><label>Phone</label><input id="setPhone" placeholder="Phone"></div>
+        <div class="field"><label>WhatsApp number (with 91)</label><input id="setWhats" placeholder="WhatsApp number"></div>
+        <div class="field"><label>Opening hours</label><input id="setHours" placeholder="Opening hours"></div>
+        <button class="btn primary" id="saveSettingsBtn">Save Settings</button>
+      </div>
+      <h3>Change Admin Password</h3>
+      <div class="formcard">
+        <div class="field"><label>Current password</label><input id="curPass" type="password" placeholder="Current password"></div>
+        <div class="field"><label>New password (min 6 characters)</label><input id="newPass" type="password" placeholder="New password"></div>
+        <button class="btn primary" id="changePassBtn">Change Password</button>
+      </div>
+      <p id="passMsg" class="msg"></p>
+      <h3>Table QR Links</h3><div id="qrList"></div>
+    </div>
   </section>
 </main>
 
