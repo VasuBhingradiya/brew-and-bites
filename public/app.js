@@ -1,7 +1,9 @@
 // BREW & BITES frontend - customer + admin (mobile-first, no framework)
 let SETTINGS = {}, MENU = [], cart = {}, activeCat = 'All';
 let ADMIN_TOKEN = sessionStorage.getItem('bb_admin_token') || '';
-const FOOD = {Coffee:'☕',Tea:'🍵',Pizza:'🍕',Burgers:'🍔',Sandwiches:'🥪',Pasta:'🍝',Fries:'🍟',Desserts:'🍨',Beverages:'🥤'};
+const PHOTO = {Coffee:'latte.jpg',Tea:'tea.jpg',Pizza:'pizza.jpg',Burgers:'burger.jpg',Sandwiches:'sandwich.jpg',Pasta:'pasta.jpg',Fries:'fries.jpg',Desserts:'dessert.jpg',Beverages:'colddrink.jpg'};
+const ITEM_PHOTO = {'Classic Cappuccino':'latte.jpg','Cafe Latte':'coffee.jpg','Classic Cold Coffee':'colddrink.jpg','Hazelnut Frappe':'shake.jpg','Margherita Pizza':'pizza.jpg','Paneer Makhani Pizza':'pizza.jpg','Aloo Tikki Burger':'burger.jpg','Paneer Tikka Sandwich':'sandwich.jpg','Chocolate Shake':'shake.jpg','Virgin Mojito':'colddrink.jpg'};
+const photoOf = m => '/images/' + (ITEM_PHOTO[m.name] || PHOTO[m.category] || 'coffee.jpg');
 const $ = s => document.querySelector(s);
 const money = n => '₹' + Number(n).toLocaleString('en-IN');
 const params = new URLSearchParams(location.search);
@@ -42,7 +44,7 @@ async function boot() {
 }
 function renderFeatured() {
   $('#featuredRow').innerHTML = MENU.filter(m => m.featured && m.available).map(m =>
-    `<div class="fcard"><div class="food">${FOOD[m.category]||'🍽️'}</div><span class="veg"></span><strong>${m.name}</strong><p class="muted">${m.desc}</p><p class="price">from ${money(m.variants[0].price)}</p><button class="addbtn" onclick="openVariants('${m.id}')">ADD +</button></div>`).join('');
+    `<div class="fcard"><img src="${photoOf(m)}" alt="${m.name}" loading="lazy"><div class="fbody"><strong>${m.name}</strong><p class="muted">${m.desc}</p><p class="price">from ${money(m.variants[0].price)}</p><button class="addbtn" onclick="openVariants('${m.id}')">ADD +</button></div></div>`).join('');
 }
 function renderCats() {
   const cats = ['All', ...new Set(MENU.map(m => m.category))];
@@ -63,7 +65,7 @@ function renderMenu() {
         : (qtyOf(m.id, m.variants[0].label) > 0
           ? `<div class="stepper"><button onclick="changeQty('${m.id}','${m.variants[0].label}',-1)">−</button><b>${qtyOf(m.id, m.variants[0].label)}</b><button onclick="changeQty('${m.id}','${m.variants[0].label}',1)">+</button></div>`
           : `<button class="addbtn" onclick="changeQty('${m.id}','${m.variants[0].label}',1)">ADD +</button>`);
-      return `<div class="item"><div class="thumb">${FOOD[m.category]||'🍽️'}</div><div><h4><span class="veg"></span>${m.name}</h4><p>${m.desc}</p><p class="price">${m.variants.length > 1 ? 'from ' : ''}${money(m.variants[0].price)}</p></div><div>${control}</div></div>`;
+      return `<div class="item"><img class="thumb" src="${photoOf(m)}" alt="${m.name}" loading="lazy"><div class="grow"><h4>${m.veg ? '<span class="vegmark"></span>' : ''}${m.name}</h4><p>${m.desc}</p><p class="price">${m.variants.length > 1 ? 'from ' : ''}${money(m.variants[0].price)}</p></div><div>${control}</div></div>`;
     }).join('');
   }).join('') || '<p class="muted" style="padding:0 16px">No items found.</p>';
   renderCart();
@@ -92,8 +94,16 @@ function renderCart() {
     ? items.map(i => `<p>${i.name} (${i.variant}) × ${i.qty} — <b>${money(i.price * i.qty)}</b></p>`).join('')
     : '<p class="muted">Your cart is empty. Add something tasty.</p>';
   $('#cartTotal').textContent = money(items.reduce((s, i) => s + i.price * i.qty, 0));
+  const bar = $('#stickyBar');
+  if (items.length) {
+    const n = items.reduce((s, i) => s + i.qty, 0);
+    const t = items.reduce((s, i) => s + i.price * i.qty, 0);
+    $('#stickyText').textContent = n + (n === 1 ? ' item' : ' items') + '  •  ' + money(t);
+    bar.classList.remove('hidden');
+  } else bar.classList.add('hidden');
 }
 $('#searchBox').addEventListener('input', renderMenu);
+$('#stickyBtn').addEventListener('click', () => $('#cartBox').scrollIntoView({ behavior: 'smooth', block: 'center' }));
 
 $('#placeOrderBtn').addEventListener('click', async () => {
   const msg = $('#orderMsg');
@@ -104,7 +114,7 @@ $('#placeOrderBtn').addEventListener('click', async () => {
       mobile: $('#custMobile').value.trim(), instructions: $('#custInstr').value.trim(),
       guests: Number($('#custGuests').value) || 1 }) });
     cart = {}; renderMenu();
-    msg.textContent = `✅ Order placed! Order for Table ${d.order.table} • Total ${money(d.order.total)} • Stamps: ${d.customer.stamps}${d.customer.rewardReady ? ' 🎉 Your 5th coffee reward is READY!' : ''}`;
+    msg.textContent = `✅ Order placed! Order for Table ${d.order.table} • Total ${money(d.order.total)} • Stamps: ${d.customer.stamps}${d.customer.rewardReady ? ' Your 5th coffee reward is READY!' : ''}`;
   } catch (e) { msg.textContent = '⚠️ ' + e.message; }
 });
 $('#callWaiterBtn').addEventListener('click', async () => {

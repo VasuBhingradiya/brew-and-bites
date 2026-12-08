@@ -3,13 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BREW &amp; BITES — Good Coffee. Great Food. Better Moments.</title>
+<title>BREW &amp; BITES — Slow coffee, fast ordering.</title>
 <meta name="description" content="BREW & BITES cafe — QR table ordering, coffee, pizza, burgers and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">☕ <span id="brandName">BREW &amp; BITES</span></div>
+  <div class="brand"><span id="brandName">BREW &amp; BITES</span><small>COFFEE &amp; KITCHEN</small></div>
   <nav>
     <button class="navbtn" data-view="home">Home</button>
     <button class="navbtn" data-view="order">Menu &amp; Order</button>
@@ -21,31 +24,34 @@
 <main id="view-home">
   <section class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">SPECIALTY COFFEE • FRESH FOOD</p>
-      <h1>Good Coffee.<br>Great Food.<br><em>Better Moments.</em></h1>
-      <p class="hero-sub">Scan the QR on your table, order from your phone, and relax — your order reaches our counter instantly.</p>
+      <p class="eyebrow">BREWED FRESH &bull; SERVED AT YOUR TABLE</p>
+      <h1>Slow coffee,<br>fast ordering.</h1>
+      <p class="hero-sub">Scan the QR on your table, pick what you like, and we bring it over. No app to install, no login, no queue at the counter.</p>
       <div class="hero-cta">
-        <button class="btn primary" data-view="order">Order Now</button>
-        <button class="btn ghost" id="heroMenuBtn">Explore Menu</button>
+        <button class="btn primary" data-view="order">Order from your table</button>
+        <button class="btn ghost" id="heroMenuBtn">See what&rsquo;s cooking</button>
       </div>
-      <div class="hero-stats"><span>⭐ 4.8 loved by guests</span><span>🕙 <span id="heroHours">10 AM – 11 PM</span></span><span>📍 Vadodara</span></div>
+      <div class="hero-stats"><b>4.8</b> guest rating &nbsp;&middot;&nbsp; <span id="heroHours">10 AM &ndash; 11 PM</span> &nbsp;&middot;&nbsp; Vadodara</div>
     </div>
-    <div class="hero-art" aria-hidden="true"><div class="cup">☕</div><div class="bean b1">🫘</div><div class="bean b2">🫘</div><div class="bean b3">🥐</div><div class="steam s1"></div><div class="steam s2"></div></div>
+    <img class="hero-photo" src="/images/hero.jpg" alt="Inside BREW &amp; BITES cafe">
   </section>
   <section class="section"><h2>Most Loved</h2><div id="featuredRow" class="cards-row"></div></section>
   <section class="section"><h2>Why order from your table?</h2><div class="why">
-    <div><b>📱 Scan &amp; order</b><span class="muted">QR scan karo, menu kholo, 30 second me order.</span></div>
-    <div><b>🔓 No login</b><span class="muted">Sirf naam + mobile — no app, no OTP.</span></div>
-    <div><b>☕ Stamp card</b><span class="muted">Har order par 1 stamp — 5th coffee FREE.</span></div>
+    <div><span class="num">01</span><b>Scan &amp; order</b><span class="muted">QR scan karo, menu kholo — order 30 second me.</span></div>
+    <div><span class="num">02</span><b>No login, no app</b><span class="muted">Sirf naam aur mobile. Koi OTP, koi download nahi.</span></div>
+    <div><span class="num">03</span><b>Stamp card</b><span class="muted">Har order par 1 stamp — 5th coffee humari taraf se.</span></div>
   </div></section>
   <section class="section visit"><h2>Visit Us</h2>
-    <p>📍 <span id="visitAddr"></span><br>📞 <span id="visitPhone"></span><br>🕙 <span id="visitHours"></span></p>
+    <p><span id="visitAddr"></span><br><span id="visitPhone"></span><br><span id="visitHours"></span></p>
   </section>
-  <section class="section about"><h2>Our Story</h2>
-    <p>BREW &amp; BITES started with one simple idea — a cafe should feel warm before you even take the first sip. Fresh coffee, honest food, and ordering so simple it never breaks the moment with your people.</p>
-  </section>
-  <section class="section offer"><h2>🎉 Loyalty Offer</h2>
-    <p>Collect 1 stamp on every order. Your <strong>5th coffee is FREE</strong>. Your number is your stamp card — no app needed.</p>
+  <section class="section"><div class="story">
+    <img src="/images/story.jpg" alt="Two cups of coffee on a wooden table">
+    <div><h2>Our Story</h2>
+    <p>We started with one second-hand espresso machine and a simple rule: if it isn&rsquo;t good enough to serve our own family, it doesn&rsquo;t leave the counter.</p>
+    <p>Everything here is made when you order — the coffee is pulled fresh, the pizzas are rolled through the day, and the shakes are blended after you tap &ldquo;order&rdquo;, not before. That&rsquo;s why the table QR exists: so you can stay in your conversation while the kitchen does its work.</p></div>
+  </div></section>
+  <section class="section offer"><h2>Your 5th coffee is on us</h2>
+    <p>Every order earns 1 stamp on your mobile number — no card to carry, no app to open. Collect 5 stamps and the next coffee is free.</p>
   </section>
 </main>
 
@@ -53,7 +59,7 @@
 <main id="view-order" class="hidden">
   <div class="table-banner">You are ordering from
     <select id="tableSelect"></select>
-    <button class="btn small danger" id="callWaiterBtn">🙋 Call Waiter</button>
+    <button class="btn small danger" id="callWaiterBtn">Call Waiter</button>
   </div>
   <input id="searchBox" class="search" type="search" placeholder="Search coffee, pizza, burger…">
   <div id="catBar" class="catbar"></div>
@@ -129,9 +135,11 @@
 <footer class="footer">
   <p><strong id="footName">BREW &amp; BITES</strong> • <span id="footAddr"></span></p>
   <p>📞 <span id="footPhone"></span> • 🕙 <span id="footHours"></span></p>
-  <p class="muted">Made with ❤️ — QR Ordering + Retention System</p>
+  <p class="muted">QR Ordering + Retention System</p>
   <p class="muted small"><a href="#admin" id="staffLoginLink" style="color:inherit">Staff Login</a></p>
 </footer>
+
+<div id="stickyBar" class="stickybar hidden"><span id="stickyText"></span><button class="btn primary" id="stickyBtn">View order</button></div>
 
 <div id="variantModal" class="modal hidden"><div class="modal-card">
   <h3 id="variantTitle"></h3><div id="variantOptions"></div>
