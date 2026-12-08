@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BREW &amp; BITES — Good Coffee. Great Food. Better Moments.</title>
+<meta name="description" content="BREW & BITES cafe — QR table ordering, coffee, pizza, burgers and more.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">☕ <span id="brandName">BREW &amp; BITES</span></div>
+  <nav>
+    <button class="navbtn" data-view="home">Home</button>
+    <button class="navbtn" data-view="order">Menu &amp; Order</button>
+    <button class="navbtn" data-view="track">My Orders</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<main id="view-home">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">SPECIALTY COFFEE • FRESH FOOD</p>
+      <h1>Good Coffee.<br>Great Food.<br><em>Better Moments.</em></h1>
+      <p class="hero-sub">Scan the QR on your table, order from your phone, and relax — your order reaches our counter instantly.</p>
+      <div class="hero-cta">
+        <button class="btn primary" data-view="order">Order Now</button>
+        <button class="btn ghost" id="heroMenuBtn">Explore Menu</button>
+      </div>
+      <div class="hero-stats"><span>⭐ 4.8 loved by guests</span><span>🕙 <span id="heroHours">10 AM – 11 PM</span></span><span>📍 Vadodara</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="cup">☕</div><div class="bean b1">🫘</div><div class="bean b2">🫘</div><div class="bean b3">🥐</div><div class="steam s1"></div><div class="steam s2"></div></div>
+  </section>
+  <section class="section"><h2>Most Loved</h2><div id="featuredRow" class="cards-row"></div></section>
+  <section class="section"><h2>Why order from your table?</h2><div class="why">
+    <div><b>📱 Scan &amp; order</b><span class="muted">QR scan karo, menu kholo, 30 second me order.</span></div>
+    <div><b>🔓 No login</b><span class="muted">Sirf naam + mobile — no app, no OTP.</span></div>
+    <div><b>☕ Stamp card</b><span class="muted">Har order par 1 stamp — 5th coffee FREE.</span></div>
+  </div></section>
+  <section class="section visit"><h2>Visit Us</h2>
+    <p>📍 <span id="visitAddr"></span><br>📞 <span id="visitPhone"></span><br>🕙 <span id="visitHours"></span></p>
+  </section>
+  <section class="section about"><h2>Our Story</h2>
+    <p>BREW &amp; BITES started with one simple idea — a cafe should feel warm before you even take the first sip. Fresh coffee, honest food, and ordering so simple it never breaks the moment with your people.</p>
+  </section>
+  <section class="section offer"><h2>🎉 Loyalty Offer</h2>
+    <p>Collect 1 stamp on every order. Your <strong>5th coffee is FREE</strong>. Your number is your stamp card — no app needed.</p>
+  </section>
+</main>
+
+<!-- ORDER -->
+<main id="view-order" class="hidden">
+  <div class="table-banner">You are ordering from
+    <select id="tableSelect"></select>
+    <button class="btn small danger" id="callWaiterBtn">🙋 Call Waiter</button>
+  </div>
+  <input id="searchBox" class="search" type="search" placeholder="Search coffee, pizza, burger…">
+  <div id="catBar" class="catbar"></div>
+  <div id="menuList"></div>
+  <section class="cartbox" id="cartBox">
+    <h3>Your Order <span id="cartCount"></span></h3>
+    <div id="cartItems"><p class="muted">Your cart is empty. Add something tasty.</p></div>
+    <div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+    <input id="custName" placeholder="Your full name *">
+    <input id="custMobile" placeholder="Mobile number *" inputmode="numeric" maxlength="10">
+    <input id="custInstr" placeholder="Instructions (less spicy, extra cheese…)">
+    <label class="guests">Guests <input id="custGuests" type="number" value="1" min="1" max="20"></label>
+    <button class="btn primary big" id="placeOrderBtn">Place Order</button>
+    <p id="orderMsg" class="msg"></p>
+  </section>
+</main>
+
+<!-- TRACK -->
+<main id="view-track" class="hidden">
+  <section class="section"><h2>Track My Orders</h2>
+    <input id="trackMobile" placeholder="Enter your mobile number" inputmode="numeric" maxlength="10">
+    <button class="btn primary" id="trackBtn">See My Orders</button>
+    <div id="trackList"></div>
+  </section>
+</main>
+
+<!-- ADMIN -->
+<main id="view-admin" class="hidden">
+  <section class="section" id="adminLogin">
+    <h2>Staff Login</h2>
+    <p class="muted">Only the cafe owner can open the admin dashboard.</p>
+    <div class="addform">
+      <input id="loginUser" placeholder="Username" autocomplete="username">
+      <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+      <button class="btn primary" id="loginBtn">Login</button>
+    </div>
+    <p id="loginMsg" class="msg"></p>
+  </section>
+  <section class="section hidden" id="adminDash">
+    <h2>Admin Dashboard <button class="btn small ghost" id="logoutBtn">Logout</button></h2>
+    <div class="stat-grid" id="statGrid"></div>
+    <h3>🛎️ Waiter Calls</h3><div id="waiterList"></div>
+    <h3>🔴 Live Orders</h3><div id="adminOrders"></div>
+    <h3>👥 Customers</h3><div id="customerList"></div>
+    <h3>💬 Come Back List (21+ days away)</h3><div id="comeBackList"></div>
+    <h3>🍽️ Menu Management</h3>
+    <div class="addform">
+      <input id="newName" placeholder="Item name"><input id="newCat" placeholder="Category" value="Coffee">
+      <input id="newPrice" type="number" placeholder="Price ₹"><input id="newDesc" placeholder="Description">
+      <label><input type="checkbox" id="newVeg"> Veg</label>
+      <button class="btn primary" id="addItemBtn">Add Item</button>
+    </div>
+    <div id="adminMenu"></div>
+    <h3>⚙️ Cafe Settings</h3>
+    <div class="addform">
+      <input id="setName" placeholder="Cafe name"><input id="setPhone" placeholder="Phone">
+      <input id="setWhats" placeholder="WhatsApp (91…)"><input id="setHours" placeholder="Opening hours">
+      <button class="btn primary" id="saveSettingsBtn">Save Settings</button>
+    </div>
+    <h3>🔑 Change Admin Password</h3>
+    <div class="addform">
+      <input id="curPass" type="password" placeholder="Current password">
+      <input id="newPass" type="password" placeholder="New password (min 6 characters)">
+      <button class="btn primary" id="changePassBtn">Change Password</button>
+    </div>
+    <p id="passMsg" class="msg"></p>
+    <div style="display:none">
+    </div>
+    <h3>🔳 Table QR Links</h3><div id="qrList"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong id="footName">BREW &amp; BITES</strong> • <span id="footAddr"></span></p>
+  <p>📞 <span id="footPhone"></span> • 🕙 <span id="footHours"></span></p>
+  <p class="muted">Made with ❤️ — QR Ordering + Retention System</p>
+  <p class="muted small"><a href="#admin" id="staffLoginLink" style="color:inherit">Staff Login</a></p>
+</footer>
+
+<div id="variantModal" class="modal hidden"><div class="modal-card">
+  <h3 id="variantTitle"></h3><div id="variantOptions"></div>
+  <button class="btn ghost" id="variantClose">Close</button>
+</div></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
