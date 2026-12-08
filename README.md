@@ -77,3 +77,9 @@ Demo brand: BREW & BITES • Tagline: Good Coffee. Great Food. Better Moments.
 - Sticky bottom cart bar on mobile ("2 items • ₹240 — View order"), like real food apps.
 - Veg mark is now a proper green-square symbol (CSS), not an empty span.
 - Admin login + footer Staff Login link unchanged from v3.1. Server unchanged.
+
+## v5 changes (Dec 8, 2026)
+- Every menu item now has its own photo (22 items, 27 images total in public/images/) — no more shared category photos.
+- All Hinglish removed — the whole site is English now.
+- Admin redesigned: tabbed dashboard (Live Orders / Customers / Menu / Settings), stat cards, coloured status pills, menu rows with photos, and a proper labelled Add Item form. Menu rows also have an inline price edit (change price + Save).
+- Server unchanged from v3.1 (admin login admin/admin123).
